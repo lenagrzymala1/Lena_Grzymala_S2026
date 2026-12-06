@@ -9,7 +9,7 @@ public class Fizyka_bloba : MonoBehaviour
 
     Rigidbody2D rb;
     float jumpHight = 5f;
-    public bool grounded;
+    bool grounded;
 
     private void Start()
     {
@@ -24,15 +24,23 @@ public class Fizyka_bloba : MonoBehaviour
 
         if (grounded == true && Input.GetKeyDown(KeyCode.Space))
         {
-            rb.AddForce(Vector2.up * jumpHight, ForceMode2D.Impulse);
+            float jumpDirection = -Mathf.Sign(Physics2D.gravity.y);
+            rb.AddForce(Vector2.up * jumpDirection * jumpHight, ForceMode2D.Impulse);
         }
     }
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == ("Ground Objects"))
+        if (collision.gameObject.CompareTag("Ground Objects"))
         {
             grounded = true;
+        }
+    }
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Ground Objects"))
+        {
+            grounded = false;
         }
     }
 }
