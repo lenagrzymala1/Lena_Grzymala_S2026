@@ -5,10 +5,10 @@ using static UnityEngine.RuleTile.TilingRuleOutput;
 
 public class Fizyka_bloba : MonoBehaviour
 {
-    public float speed = 3f;
+    public float speed = 4f;
 
     Rigidbody2D rb;
-    float jumpHight = 5f;
+    float jumpHight = 6.5f;
     bool grounded;
 
     private void Start()
