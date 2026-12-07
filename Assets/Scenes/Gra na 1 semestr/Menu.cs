@@ -7,7 +7,7 @@ public class Menu : MonoBehaviour
 {
     public void OnStartClick()
     {
-        SceneManager.LoadScene("Gra 1 semestr");
+        SceneManager.LoadScene("MainScreen");
     }
 
     public void OnExitClick()
