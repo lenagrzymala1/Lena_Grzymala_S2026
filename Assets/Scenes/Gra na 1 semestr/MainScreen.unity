@@ -1381,7 +1381,7 @@ Transform:
   m_GameObject: {fileID: 1067974481}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.32, y: -2.1548, z: 0}
+  m_LocalPosition: {x: -7.864, y: -2.083, z: 0}
   m_LocalScale: {x: 0.3247146, y: 0.34697977, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1427,6 +1427,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   speed: 5
+  jumpHeight: 6.5
+  airRotationSpeed: 12
   animator: {fileID: 1067974492}
 --- !u!114 &1067974488
 MonoBehaviour:
