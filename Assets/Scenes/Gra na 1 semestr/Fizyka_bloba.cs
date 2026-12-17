@@ -10,19 +10,43 @@ public class Fizyka_bloba : MonoBehaviour
     private Rigidbody2D rb;
     private bool grounded;
     [SerializeField] private Animator animator;
+    private bool isGravityFlipped = false;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
         rb.freezeRotation = true;
+        isGravityFlipped = false;
+        Physics2D.gravity = new Vector2(0f, -9.81f);
     }
 
     private void Update()
     {
         float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+
 
         rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
+
+        if (horizontal > 0.01f)
+        {
+            sprite.flipX = false;
+        }
+        else if (horizontal < -0.01f)
+        {
+            sprite.flipX = true;
+        }
+
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            isGravityFlipped = !isGravityFlipped;
+            Vector2 scale = transform.localScale;
+            scale.y = Mathf.Abs(scale.y) * (isGravityFlipped ? -1f : 1f);
+            transform.localScale = scale;
+
+            grounded = false;
+        }
 
         if (grounded && Input.GetKeyDown(KeyCode.Space))
         {
@@ -32,6 +56,9 @@ public class Fizyka_bloba : MonoBehaviour
 
         animator.SetBool("isRunning", Mathf.Abs(horizontal) > 0.01f && grounded);
         animator.SetBool("isJumping", !grounded);
+
+       
+
     }
 
 
