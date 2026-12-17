@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Gra na 1 semestr/StartScreen.unity
     guid: cf3c6223dc476f04d9e7ded9b2f4a7cf
   - enabled: 1
+    path: Assets/Scenes/Gra na 1 semestr/Poczatek.unity
+    guid: 05fc48fd2e0bd444197081ac4a9be8f1
+  - enabled: 1
     path: Assets/Scenes/Gra na 1 semestr/MainScreen.unity
     guid: ebd14e152f4522441bc498351dc58976
   - enabled: 1

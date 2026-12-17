@@ -5,20 +5,26 @@ using UnityEngine.SceneManagement;
 
 public class Przejsciedopoziomu : MonoBehaviour
 {
-    // Start is called before the first frame update
+    public float opoznienie = 0.5f;
+
+
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     void Update()
     {
         
     }
 
-    private void OnCollisionEnter(Collision collision)
+    private void OnCollisionEnter2D(Collision2D collision)
     {
-        SceneManager.LoadScene("MainScreen");
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            collision.gameObject.SetActive(false);
+
+            SceneManager.LoadScene("MainScreen");
+        }
     }
 }

@@ -6137,6 +6137,7 @@ GameObject:
   - component: {fileID: 1506621797}
   - component: {fileID: 1506621796}
   - component: {fileID: 1506621795}
+  - component: {fileID: 1506621798}
   m_Layer: 6
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -6218,6 +6219,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1506621798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1506621794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38f184ae0087e764c8da9a05c977a9ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1600980533
 GameObject:
   m_ObjectHideFlags: 0
@@ -8694,11 +8707,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4927831182705192449, guid: 7dc3a4dcfea9caf42ace9610d10f5ad4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -7.3125
+      value: -8.09
       objectReference: {fileID: 0}
     - target: {fileID: 4927831182705192449, guid: 7dc3a4dcfea9caf42ace9610d10f5ad4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.95
+      value: -3.01
       objectReference: {fileID: 0}
     - target: {fileID: 4927831182705192449, guid: 7dc3a4dcfea9caf42ace9610d10f5ad4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -8735,8 +8748,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4297690886809698939, guid: 7dc3a4dcfea9caf42ace9610d10f5ad4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6426490351006107538}
   m_SourcePrefab: {fileID: 100100000, guid: 7dc3a4dcfea9caf42ace9610d10f5ad4, type: 3}
+--- !u!1 &6426490351006107537 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4297690886809698939, guid: 7dc3a4dcfea9caf42ace9610d10f5ad4, type: 3}
+  m_PrefabInstance: {fileID: 6426490351006107536}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6426490351006107538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6426490351006107537}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c9af70b6faf4c24b9cc92148a52fcab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
