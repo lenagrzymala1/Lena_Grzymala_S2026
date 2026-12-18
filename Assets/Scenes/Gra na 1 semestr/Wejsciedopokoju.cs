@@ -4,10 +4,10 @@ using UnityEngine;
 
 public class Wejsciedopokoju : MonoBehaviour
 {
-    public float odlegloscdoprzejscia = 2.5f;
-    public float predkoscwejscia = 3f;
+    public float odlegloscdoprzejscia = 0.1f;
+    public float predkoscwejscia = 1f;
     public MonoBehaviour skryptRuchu;
-    public string nazwabiegu = "speed";
+    public string nazwabiegu = "isRunning";
 
     private Animator anim;
     private Rigidbody2D rb;
@@ -35,15 +35,37 @@ public class Wejsciedopokoju : MonoBehaviour
 
         if (anim != null)
         {
-            anim.SetFloat(nazwabiegu, 1f);
+            anim.SetBool(nazwabiegu, true);
         }
-
     }
 
 
     
     void Update()
     {
-        
+        if (!czywchodzi) return;
+
+        transform.position = Vector3.MoveTowards(transform.position, celpozycji, predkoscwejscia * Time.deltaTime);
+
+        if (Vector3.Distance(transform.position, celpozycji) <= 0.05f)
+        {
+            transform.position = celpozycji;
+            czywchodzi = false;
+
+            if (anim != null)
+            {
+                anim.SetBool(nazwabiegu, false);
+            }
+
+            if (rb != null)
+            {
+                rb.isKinematic = false;
+            }
+
+            if (skryptRuchu != null)
+            {
+                skryptRuchu.enabled = true;
+            }
+        }
     }
 }
