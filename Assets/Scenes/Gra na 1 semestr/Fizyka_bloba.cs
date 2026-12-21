@@ -11,11 +11,14 @@ public class Fizyka_bloba : MonoBehaviour
     private bool grounded;
     [SerializeField] private Animator animator;
     private bool isGravityFlipped = false;
+    private float horizontal;
 
     private void Start()
     {
         rb = GetComponent<Rigidbody2D>();
         sprite = GetComponent<SpriteRenderer>();
+        if (animator == null) animator = GetComponent<Animator>();
+
         rb.freezeRotation = true;
         isGravityFlipped = false;
         Physics2D.gravity = new Vector2(0f, -9.81f);
@@ -23,24 +26,16 @@ public class Fizyka_bloba : MonoBehaviour
 
     private void Update()
     {
-        float horizontal = Input.GetAxis("Horizontal");
-        float vertical = Input.GetAxis("Vertical");
+        horizontal = Input.GetAxisRaw("Horizontal");
 
-
-        rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
-
-        if (horizontal > 0.01f)
-        {
-            sprite.flipX = false;
-        }
-        else if (horizontal < -0.01f)
-        {
-            sprite.flipX = true;
-        }
+        if (horizontal > 0.01f) sprite.flipX = false;
+        else if (horizontal < -0.01f) sprite.flipX = true;
 
         if (Input.GetKeyDown(KeyCode.F))
         {
             isGravityFlipped = !isGravityFlipped;
+            Physics2D.gravity = new Vector2(0f, isGravityFlipped ? 9.81f : -9.81f);
+
             Vector2 scale = transform.localScale;
             scale.y = Mathf.Abs(scale.y) * (isGravityFlipped ? -1f : 1f);
             transform.localScale = scale;
@@ -51,18 +46,20 @@ public class Fizyka_bloba : MonoBehaviour
         if (grounded && Input.GetKeyDown(KeyCode.Space))
         {
             float jumpDirection = -Mathf.Sign(Physics2D.gravity.y);
-            rb.AddForce(Vector2.up * jumpDirection * jumpHeight, ForceMode2D.Impulse);
+            rb.velocity = new Vector2(rb.velocity.x, jumpDirection * jumpHeight);
+            grounded = false;
         }
 
         animator.SetBool("isRunning", Mathf.Abs(horizontal) > 0.01f && grounded);
         animator.SetBool("isJumping", !grounded);
-
-       
-
     }
 
+    private void FixedUpdate()
+    {
+        rb.velocity = new Vector2(horizontal * speed, rb.velocity.y);
+    }
 
-    private void OnCollisionEnter2D(Collision2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Ground Objects"))
         {
@@ -70,7 +67,7 @@ public class Fizyka_bloba : MonoBehaviour
         }
     }
 
-    private void OnCollisionExit2D(Collision2D collision)
+    private void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Ground Objects"))
         {
